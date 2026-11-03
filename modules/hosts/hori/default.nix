@@ -37,6 +37,7 @@ in {
         cpp
         rust
         gamedev
+        llm
       ]
       ++ [
         {
