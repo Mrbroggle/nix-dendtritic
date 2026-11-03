@@ -19,6 +19,7 @@
             models = [
               {
                 id = "gpt-oss-20B";
+                contextWindow = 131072;
               }
             ];
           };
