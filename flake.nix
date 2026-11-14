@@ -16,6 +16,7 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
     lanzaboote.url = "github:nix-community/lanzaboote/v0.4.2";
+    bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
     stylix.url = "github:danth/stylix";

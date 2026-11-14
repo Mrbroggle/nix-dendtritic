@@ -12,8 +12,10 @@
     }: {
       imports = [
         inputs.lanzaboote.nixosModules.lanzaboote
+        inputs.bootvine.nixosModules.default
       ];
       boot.loader.systemd-boot.enable = lib.mkForce false;
+      services.bootvine.enable = true;
 
       boot.lanzaboote = {
         enable = true;
@@ -37,6 +39,12 @@
       lib,
       ...
     }: {
+      imports = [
+        inputs.bootvine.nixosModules.default
+      ];
+
+      services.bootvine.enable = true;
+
       environment.systemPackages = with pkgs; [
         sbctl
         sbsigntool
