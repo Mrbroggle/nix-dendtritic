@@ -28,6 +28,11 @@
     };
 
     systemd-boot = _: {
+      imports = [
+        inputs.bootvine.nixosModules.default
+      ];
+
+      services.bootvine.enable = true;
       boot.loader.systemd-boot = {
         enable = true;
         configurationLimit = 5;
