@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) domain;
+in {
   flake.nixosModules.synapse = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) domain;
-  in {
+  }: {
     services.matrix-synapse = {
       enable = true;
       settings = {

@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) domain;
+in {
   flake.nixosModules.glance = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) domain;
-  in {
+  }: {
     services.glance = {
       enable = true;
       settings = {

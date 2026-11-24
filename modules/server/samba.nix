@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) ipaDomain ipaRealm mediaRoot;
+in {
   flake.nixosModules.samba = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) ipaDomain ipaRealm mediaRoot;
-  in {
+  }: {
     boot.supportedFilesystems = ["zfs"];
     boot.zfs.extraPools = ["allison_cameron" "gregory_house"];
 

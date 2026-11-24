@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) ipaContainerIp domain;
+in {
   flake.nixosModules.ipa = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) ipaContainerIp domain;
-  in {
+  }: {
     virtualisation.oci-containers = {
       backend = "podman";
       containers.freeipa = {

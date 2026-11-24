@@ -9,6 +9,7 @@ in {
   flake.nixosConfigurations.remi = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       inputs.home-manager.nixosModules.home-manager
+      inputs.authentik-nix.nixosModules.default
       config.flake.nixosModules.hostRemi
       {_module.args = {inherit username self;};}
     ];

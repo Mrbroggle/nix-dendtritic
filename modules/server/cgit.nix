@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) cgitReposRoot domain;
+in {
   flake.nixosModules.cgit = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) cgitReposRoot domain;
-  in {
+  }: {
     users.users.git = {
       isSystemUser = true;
       group = "git";

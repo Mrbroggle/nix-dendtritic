@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) domain;
+in {
   flake.nixosModules.authentik = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) domain;
-  in {
+  }: {
     services.authentik = {
       enable = true;
       # File containing:

@@ -1,12 +1,12 @@
-{
+{config, ...}: let
+  inherit (config.homelab) domain serverLanIp;
+in {
   flake.nixosModules.caddy = {
     pkgs,
     config,
     lib,
     ...
-  }: let
-    inherit (config.homelab) domain serverLanIp;
-  in {
+  }: {
     services.caddy = {
       enable = true;
       globalConfig = ''
