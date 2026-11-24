@@ -87,5 +87,38 @@
         };
       };
     };
+    virtualisation.vmVariant = {
+      # Allocate enough RAM/CPU for Postgres, Authentik, Synapse, and nspawn
+      virtualisation = {
+        memorySize = 8192; # 8 GB
+        cores = 4;
+        diskSize = 20480; # 20 GB ephemeral qcow2 disk
+        graphics = false; # Run headless in your terminal (remove if you want a QEMU window)
+
+        # Forward host laptop ports -> VM ports so you can test Caddy/services in your browser
+        forwardPorts = [
+          {
+            from = "host";
+            host.port = 8080;
+            guest.port = 80;
+          }
+          {
+            from = "host";
+            host.port = 8443;
+            guest.port = 443;
+          }
+          {
+            from = "host";
+            host.port = 2222;
+            guest.port = 22;
+          }
+        ];
+      };
+
+      # Prevent the VM from hanging on missing bare-metal ZFS pools or physical NIC bridges
+      boot.zfs.extraPools = lib.mkForce [];
+      networking.bridges = lib.mkForce {};
+      networking.useDHCP = lib.mkForce true;
+    };
   };
 }

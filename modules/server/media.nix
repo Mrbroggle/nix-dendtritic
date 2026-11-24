@@ -1,5 +1,5 @@
 {
-  flake.nixosModule.jellyfin = {pkgs, ...}: {
+  flake.nixosModules.jellyfin = {pkgs, ...}: {
     hardware.graphics = {
       enable = true;
       extraPackages = with pkgs; [
@@ -17,7 +17,7 @@
     users.users.jellyfin.extraGroups = ["video" "render" "media"];
   };
 
-  flake.nixosModule.arr = {
+  flake.nixosModules.arr = {
     services.sonarr = {
       enable = true;
       group = "media";

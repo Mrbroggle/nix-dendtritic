@@ -1,5 +1,5 @@
 {
-  flake.nixosmodules.cgit = {
+  flake.nixosModules.cgit = {
     pkgs,
     config,
     lib,

@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.synapse = {
+  flake.nixosModules.ipa = {
     pkgs,
     config,
     lib,
@@ -7,59 +7,41 @@
   }: let
     inherit (config.homelab) ipaContainerIp domain;
   in {
-    services.matrix-synapse = {
-      enable = true;
-      settings = {
-        server_name = domain;
-        public_baseurl = "https://matrix.${domain}";
-        enable_registration = false;
-        max_upload_size = "100M";
-
-        database = {
-          name = "psycopg2";
-          args = {
-            user = "synapse";
-            database = "synapse";
-            host = "127.0.0.1";
-            cp_min = 5;
-            cp_max = 10;
-          };
-        };
-
-        listeners = [
-          {
-            port = 8008;
-            bind_addresses = ["127.0.0.1"];
-            type = "http";
-            tls = false;
-            x_forwarded = true;
-            resources = [
-              {
-                names = ["client" "federation"];
-                compress = false;
-              }
-            ];
-          }
+    virtualisation.oci-containers = {
+      backend = "podman";
+      containers.freeipa = {
+        image = "quay.io/freeipa/freeipa-server:fedora-41";
+        hostname = "ipa.${domain}";
+        volumes = [
+          "/srv/ipa/data:/data:Z"
+          "/sys/fs/cgroup:/sys/fs/cgroup:ro"
         ];
-
-        oidc_providers = [
-          {
-            idp_id = "authentik";
-            idp_name = "Authentik SSO";
-            issuer = "https://auth.${domain}/application/o/synapse/";
-            client_id = "matrix-synapse";
-            client_secret_path = "/run/secrets/server/synapse_oidc_secret"; # Add if enabling OIDC
-            scopes = ["openid" "profile" "email"];
-            user_mapping_provider.config = {
-              localpart_template = "{{ user.preferred_username }}";
-              display_name_template = "{{ user.name }}";
-            };
-          }
+        environment = {
+          IPA_SERVER_HOSTNAME = "ipa.${domain}";
+          IPA_SERVER_IP = ipaContainerIp;
+        };
+        environmentFiles = [
+          config.sops.secrets."server/ipa_admin_pw".path # Contains IPA_SERVER_INSTALL_OPTS="--realm=EXAMPLE.COM --ds-password=... --admin-password=... --setup-dns --auto-forwarders --unattended"
+        ];
+        ports = [
+          "${ipaContainerIp}:53:53/tcp"
+          "${ipaContainerIp}:53:53/udp"
+          "${ipaContainerIp}:80:80/tcp"
+          "${ipaContainerIp}:443:443/tcp"
+          "${ipaContainerIp}:88:88/tcp"
+          "${ipaContainerIp}:88:88/udp"
+          "${ipaContainerIp}:389:389/tcp"
+          "${ipaContainerIp}:636:636/tcp"
+          "${ipaContainerIp}:464:464/tcp"
+          "${ipaContainerIp}:464:464/udp"
+        ];
+        extraOptions = [
+          "--systemd=always"
+          "--tmpfs=/run"
+          "--tmpfs=/tmp"
+          "--sysctl=net.ipv6.conf.all.disable_ipv6=0"
         ];
       };
-      extraConfigFiles = [
-        config.sops.secrets."server/synapse_secrets".path
-      ];
     };
   };
 }

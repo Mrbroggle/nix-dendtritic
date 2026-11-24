@@ -1,21 +1,52 @@
 {
   inputs,
+  config,
   self,
   ...
-}: {
+}: let
+  username = "gradyb";
+in {
   flake.nixosConfigurations.remi = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.hostRemi
+      inputs.home-manager.nixosModules.home-manager
+      config.flake.nixosModules.hostRemi
+      {_module.args = {inherit username self;};}
     ];
   };
   flake.nixosModules.hostRemi = {pkgs, ...}: {
-    imports = [
-      self.nixosModules.base
-      self.nixosModules.secureBootLoader
-      self.nixosModules.tailscale
-      self.nixosModules.networking
-    ];
+    nixpkgs.config.allowUnfree = true;
+    networking.hostName = "remi";
+    imports = with config.flake.nixosModules;
+      [
+        secrets
+        base
+        systemd-boot
+        tailscale
+        networking
+        stylix
 
-    stdenv.hostPlatform.system.stateVersion = "25.05";
+        server
+        ipa
+        authentik
+        psql
+        synapse
+        samba
+        glance
+        cgit
+        caddy
+        jellyfin
+        arr
+      ]
+      ++ [
+        {
+          home-manager.users.${username}.imports = with config.flake.homeModules; [
+            base
+            shell
+            helix
+          ];
+        }
+      ];
+
+    system.stateVersion = "25.05";
   };
 }
