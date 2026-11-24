@@ -22,5 +22,7 @@
     stylix.url = "github:danth/stylix";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     nixcord.url = "github:kaylorben/nixcord";
+
+    authentik-nix.url = "github:nix-community/authentik-nix";
   };
 }

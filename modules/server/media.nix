@@ -1,0 +1,52 @@
+{
+  flake.nixosModule.jellyfin = {pkgs, ...}: {
+    hardware.graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        vaapiVdpau
+        libvdpau-va-gl
+      ];
+    };
+
+    services.jellyfin = {
+      enable = true;
+      group = "media";
+      openFirewall = false;
+    };
+    users.users.jellyfin.extraGroups = ["video" "render" "media"];
+  };
+
+  flake.nixosModule.arr = {
+    services.sonarr = {
+      enable = true;
+      group = "media";
+      openFirewall = false;
+    };
+
+    services.radarr = {
+      enable = true;
+      group = "media";
+      openFirewall = false;
+    };
+
+    services.prowlarr = {
+      enable = true;
+      openFirewall = false;
+    };
+
+    services.bazarr = {
+      enable = true;
+      group = "media";
+      openFirewall = false;
+    };
+
+    # Download client (qBittorrent headless)
+    services.qbittorrent = {
+      enable = true;
+      group = "media";
+      webuiPort = 8080;
+      openFirewall = false;
+    };
+  };
+}
