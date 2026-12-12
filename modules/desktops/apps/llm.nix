@@ -1,8 +1,13 @@
-{config, ...}: {
+{
+  config,
+  inputs,
+  ...
+}: {
   flake.nixosModules.llm = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       claude-code
       lmstudio
+      inputs.claude-desktop-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
     home-manager.users.gradyb.imports = [
       config.flake.homeModules.llm
