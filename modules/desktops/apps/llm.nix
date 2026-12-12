@@ -1,6 +1,7 @@
 {config, ...}: {
   flake.nixosModules.llm = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
+      claude-code
       lmstudio
     ];
     home-manager.users.gradyb.imports = [

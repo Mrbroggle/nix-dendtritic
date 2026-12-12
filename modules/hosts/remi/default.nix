@@ -17,6 +17,7 @@ in {
   flake.nixosModules.hostRemi = {pkgs, ...}: {
     nixpkgs.config.allowUnfree = true;
     networking.hostName = "remi";
+    networking.hostId = "8425e349";
     imports = with config.flake.nixosModules;
       [
         secrets

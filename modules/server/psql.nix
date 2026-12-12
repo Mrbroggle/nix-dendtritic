@@ -49,7 +49,9 @@
       };
 
       pgadmin = {
-        enable = true;
+        enable = false;
+        initialEmail = "gradyb@gradyb.info";
+        initialPasswordFile = pkgs.writeText "pgadmin-pass" "test";
       };
     };
   };

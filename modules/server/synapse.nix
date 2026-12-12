@@ -11,6 +11,7 @@ in {
       enable = true;
       settings = {
         server_name = domain;
+        signing_key_path = config.sops.secrets."server/synapse_signing_key".path;
         public_baseurl = "https://matrix.${domain}";
         enable_registration = false;
         max_upload_size = "100M";
@@ -48,7 +49,7 @@ in {
             idp_name = "Authentik SSO";
             issuer = "https://auth.${domain}/application/o/synapse/";
             client_id = "matrix-synapse";
-            client_secret_path = "/run/secrets/server/synapse_oidc_secret"; # Add if enabling OIDC
+            client_secret_path = "/run/secrets/server/synapse_oidc_secret";
             scopes = ["openid" "profile" "email"];
             user_mapping_provider.config = {
               localpart_template = "{{ user.preferred_username }}";

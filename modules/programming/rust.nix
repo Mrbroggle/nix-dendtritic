@@ -5,6 +5,7 @@
       cargo
       rust-analyzer
       clippy
+      shader-slang
     ];
     environment.extraOutputsToInstall = ["dev"];
   };

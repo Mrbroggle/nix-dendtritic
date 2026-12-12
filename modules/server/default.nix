@@ -7,7 +7,6 @@ in {
     };
 
     networking = {
-      hostName = "nix-server";
       domain = domain;
       useDHCP = false;
       interfaces.eth0.ipv4.addresses = [
@@ -42,18 +41,19 @@ in {
       };
     };
 
-    # Ensure SOPS secrets are wired to your existing modules/secrets/secrets.yaml
     sops.secrets = {
-      "server/authentik_env" = {}; # AUTHENTIK_SECRET_KEY=... & AUTHENTIK_POSTGRESQL__PASSWORD=...
+      "server/authentik_env" = {};
       "server/synapse_secrets" = {
-        # registration_shared_secret, macaroon_secret_key, form_secret
         owner = "matrix-synapse";
       };
       "server/postgres_synapse_pw" = {
         owner = "postgres";
       };
-      "server/caddy_dns_token" = {}; # Optional: CLOUDFLARE_API_TOKEN=... for wildcard TLS
-      "server/ipa_admin_pw" = {}; # FreeIPA Directory Manager / admin password
+      "server/ipa_admin_pw" = {};
+      "server/synapse_signing_key" = {
+        owner = "matrix-synapse";
+        mode = "0400";
+      };
     };
 
     systemd.tmpfiles.rules = [
@@ -81,14 +81,12 @@ in {
       };
     };
     virtualisation.vmVariant = {
-      # Allocate enough RAM/CPU for Postgres, Authentik, Synapse, and nspawn
       virtualisation = {
-        memorySize = 8192; # 8 GB
+        memorySize = 8192;
         cores = 4;
-        diskSize = 20480; # 20 GB ephemeral qcow2 disk
-        graphics = false; # Run headless in your terminal (remove if you want a QEMU window)
+        diskSize = 20480;
+        graphics = false;
 
-        # Forward host laptop ports -> VM ports so you can test Caddy/services in your browser
         forwardPorts = [
           {
             from = "host";
@@ -108,7 +106,6 @@ in {
         ];
       };
 
-      # Prevent the VM from hanging on missing bare-metal ZFS pools or physical NIC bridges
       boot.zfs.extraPools = lib.mkForce [];
       networking.bridges = lib.mkForce {};
       networking.useDHCP = lib.mkForce true;
